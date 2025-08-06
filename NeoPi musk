@@ -1,0 +1,25 @@
+export default {
+  async fetch(request) {
+    const url = new URL(request.url)
+
+    if (url.pathname.startsWith('/gpt')) {
+      url.hostname = 'taiefgpt.pages.dev'
+      url.pathname = url.pathname.replace('/gpt', '')
+      return fetch(url.toString(), request)
+    }
+
+    if (url.pathname.startsWith('/contest')) {
+      url.hostname = 'stemcontests.pages.dev'
+      url.pathname = url.pathname.replace('/contest', '')
+      return fetch(url.toString(), request)
+    }
+
+    if (url.pathname.startsWith('/number')) {
+      url.hostname = 'numbercombinations.pages.dev'
+      url.pathname = url.pathname.replace('/number', '')
+      return fetch(url.toString(), request)
+    }
+
+    return new Response('Page Not Found', { status: 404 })
+  }
+}
